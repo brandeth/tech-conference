@@ -65,6 +65,7 @@
       <p class="highlight-card__day text-preset-7">{{ day }}</p>
 
       <button
+        v-if="bookmarkable"
         class="highlight-card__bookmark"
         type="button"
         :aria-label="bookmarkLabel"
@@ -101,17 +102,22 @@ const props = withDefaults(
     details?: string;
     initiallyOpen?: boolean;
     compact?: boolean;
+    bookmarkable?: boolean;
   }>(),
   {
     bgColor: "var(--color-brand-yellow-100)",
     details: "",
     initiallyOpen: false,
     compact: false,
+    bookmarkable: true,
   },
 );
 
 const isExpanded = ref(props.initiallyOpen);
-const isBookmarked = ref(false);
+
+// Bind with v-model:saved to share bookmark state (see useSavedTalks).
+// Left unbound, the card keeps its own local state, e.g. on /design-system.
+const isBookmarked = defineModel<boolean>("saved", { default: false });
 
 const cardStyle = computed(() => ({
   "--highlight-card-bg": props.bgColor,

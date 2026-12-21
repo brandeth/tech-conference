@@ -50,14 +50,30 @@
           </h3>
 
           <HighlightCard
+            v-if="talkCard"
             compact
-            :track-name="speaker.trackName || 'talk'"
+            :track-name="talkCard.trackName"
+            :title="talkCard.title"
+            :speaker-name="talkCard.speakerName"
+            :speaker-company="talkCard.speakerCompany"
+            :start-time="talkCard.startTime"
+            :end-time="talkCard.endTime"
+            :day="talkCard.day"
+            :bg-color="talkCard.bgColor"
+            :saved="isSaved(talkCard.id)"
+            @update:saved="setSaved(talkCard.id, $event)"
+          />
+          <HighlightCard
+            v-else
+            compact
+            :bookmarkable="false"
+            track-name="talk"
             :title="speaker.talkTitle"
             :speaker-name="speaker.name"
             :speaker-company="speakerCompany"
-            :start-time="speaker.startTime || 'TBA'"
-            :end-time="speaker.endTime || ''"
-            :day="speaker.day || 'TBA'"
+            start-time="TBA"
+            end-time=""
+            day="TBA"
             :bg-color="speaker.imageBackgroundColor"
           />
         </section>
@@ -86,10 +102,14 @@ const normalizedRole = computed(() =>
   props.speaker?.titleAndCompany.replace(/\s*\n\s*/g, ' ') || '',
 )
 
-const speakerCompany = computed(() => {
-  const company = props.speaker?.titleAndCompany.match(/@(.+)$/)?.[1]
-  return company || 'DEVHORIZON_26'
-})
+const { isSaved, setSaved } = useSavedTalks()
+
+const speakerCompany = computed(() => props.speaker?.company || 'DEVHORIZON_26')
+
+// A scheduled talk shares its card data and saved state with the schedule.
+const talkCard = computed(() =>
+  props.speaker?.session ? toSessionCard(props.speaker.session) : null,
+)
 
 const speakerBio = computed(() =>
   props.speaker?.bio ||

@@ -377,31 +377,8 @@ withDefaults(
 }
 
 .button:focus-visible::after {
-  background:
-    repeating-linear-gradient(
-        to right,
-        var(--button-focus-ring-color) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--button-focus-ring-color) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--button-focus-ring-color) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--button-focus-ring-color) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat;
+  --focus-ring-color: var(--button-focus-ring-color);
+  background: var(--focus-ring);
 }
 
 .button--control-filter:focus-visible {

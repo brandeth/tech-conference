@@ -7,7 +7,9 @@
     "dev": "nuxt dev --host 127.0.0.1",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "demo:record": "node demo/record-demo.mjs",
+    "demo:thumbnail": "node demo/make-thumbnail.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
@@ -15,5 +17,8 @@
     "tailwindcss": "^4.3.0",
     "vue": "^3.5.34",
     "vue-router": "^5.0.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }

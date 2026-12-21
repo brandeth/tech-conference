@@ -19,33 +19,37 @@ import ryanAvatar from '~/assets/images/avatar-ryan-o-sullivan.webp'
 import sarahAvatar from '~/assets/images/avatar-sarah-lindstrom.webp'
 import tomAvatar from '~/assets/images/avatar-tom-kowalski.webp'
 
-export type Speaker = {
+import { sessionBySpeaker, type ScheduleSession } from '~/data/schedule'
+
+type SpeakerEntry = {
   imageSrc: string
   imageAlt: string
   imageBackgroundColor: string
   name: string
   titleAndCompany: string
-  talkTitle: string
+  /**
+   * Only for speakers without a scheduled session. A scheduled speaker's talk
+   * title comes from ~/data/schedule so the two can't drift apart.
+   */
+  talkTitle?: string
   bio?: string
-  trackName?: string
-  startTime?: string
-  endTime?: string
-  day?: string
 }
 
-export const speakers = [
+export type Speaker = Omit<SpeakerEntry, 'talkTitle'> & {
+  talkTitle: string
+  company: string
+  /** The speaker's scheduled session, if they have one. */
+  session?: ScheduleSession
+}
+
+const speakerEntries = [
   {
     imageSrc: elenaAvatar,
     imageAlt: 'Elena Vasquez',
     imageBackgroundColor: 'var(--color-brand-cyan-100)',
     name: 'elena vasquez',
     titleAndCompany: 'Principal Frontend Engineer\n@ByteCraft',
-    talkTitle: 'The next frontier of web development',
     bio: 'Elena has spent the last decade pushing the boundaries of in-browser development environments. She led the browser-native IDE initiative at ByteCraft and is a frequent contributor to the TC39 process. Her work focuses on making the web platform a first-class development target.',
-    trackName: 'keynote',
-    startTime: '9:00',
-    endTime: '10:00',
-    day: 'Day 1',
   },
   {
     imageSrc: aishaAvatar,
@@ -101,7 +105,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-blue-100)',
     name: 'fatima al-rashid',
     titleAndCompany: 'Inclusive Design Engineer @Spectra',
-    talkTitle: 'Designing accessible audio experiences',
   },
   {
     imageSrc: priyaAvatar,
@@ -109,7 +112,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-cyan-100)',
     name: 'priya sharma',
     titleAndCompany: 'Senior Developer Advocate @Cobalt',
-    talkTitle: "ARIA patterns you're probably using wrong",
   },
   {
     imageSrc: lucasAvatar,
@@ -117,7 +119,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-purple-100)',
     name: 'lucas moreau',
     titleAndCompany: 'Senior Frontend Engineer @Websmith',
-    talkTitle: 'Browser DevTools: hidden gems for CSS debugging',
   },
   {
     imageSrc: ryanAvatar,
@@ -125,7 +126,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-red-100)',
     name: "ryan o'sullivan",
     titleAndCompany: 'DevTools Engineer @Cobalt',
-    talkTitle: 'Profiling React renders at 120fps',
   },
   {
     imageSrc: tomAvatar,
@@ -133,7 +133,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-purple-100)',
     name: 'tom kowalski',
     titleAndCompany: 'Platform Engineer @Nimbus',
-    talkTitle: 'Deploy preview environments that scale',
   },
   {
     imageSrc: dineshAvatar,
@@ -141,7 +140,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-red-100)',
     name: 'dinesh chugtai',
     titleAndCompany: 'Video Systems Engineer @Pied Piper',
-    talkTitle: 'Video compression for the web: the middle-out approach',
   },
   {
     imageSrc: meiLinAvatar,
@@ -149,7 +147,6 @@ export const speakers = [
     imageBackgroundColor: 'var(--color-brand-yellow-100)',
     name: 'mei-lin zhang',
     titleAndCompany: 'Senior UI Engineer @Roamly',
-    talkTitle: 'CSS container queries in production',
   },
   {
     imageSrc: carlosAvatar,
@@ -199,7 +196,33 @@ export const speakers = [
     titleAndCompany: 'AI Product Engineer @Signalworks',
     talkTitle: 'Building useful AI interfaces beyond the chat box',
   },
-] satisfies Speaker[]
+] satisfies SpeakerEntry[]
+
+export const speakers: Speaker[] = speakerEntries.map((entry: SpeakerEntry) => {
+  const session = sessionBySpeaker.get(entry.name)
+  const talkTitle = session?.title ?? entry.talkTitle
+
+  if (!talkTitle) {
+    throw new Error(`Speaker "${entry.name}" has no scheduled session and no talkTitle.`)
+  }
+
+  return {
+    ...entry,
+    talkTitle,
+    company: entry.titleAndCompany.match(/@(.+)$/)?.[1]?.trim() ?? '',
+    session,
+  }
+})
+
+const speakerByName = new Map(speakers.map((speaker) => [speaker.name, speaker]))
+
+export const getSpeaker = (name: string) => speakerByName.get(name)
+
+for (const speakerName of sessionBySpeaker.keys()) {
+  if (!speakerByName.has(speakerName)) {
+    throw new Error(`Session speaker "${speakerName}" is not in ~/data/speakers.`)
+  }
+}
 
 const featuredSpeakerNames = new Set([
   'elena vasquez',

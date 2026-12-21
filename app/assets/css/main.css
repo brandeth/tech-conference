@@ -24,6 +24,48 @@
   body {
     font-family: var(--font-sans);
   }
+
+  /*
+   * Dashed focus ring, shared by buttons, nav links, CTAs and cards.
+   * Use it as a background layer, usually on ::after:
+   *
+   *   .thing:focus-visible::after { background: var(--focus-ring); }
+   *
+   * It defaults to the green accent. Set --focus-ring-color on the same element
+   * (or an ancestor) to change the color.
+   *
+   * It is declared on every element, rather than once on :root, so that var()
+   * inside it resolves against each element's own --focus-ring-color.
+   */
+  *,
+  ::before,
+  ::after {
+    --focus-ring:
+      repeating-linear-gradient(
+          to right,
+          var(--focus-ring-color, var(--color-brand-green-200)) 0 4px,
+          transparent 4px 8px
+        )
+        top left / 100% 1px no-repeat,
+      repeating-linear-gradient(
+          to right,
+          var(--focus-ring-color, var(--color-brand-green-200)) 0 4px,
+          transparent 4px 8px
+        )
+        bottom left / 100% 1px no-repeat,
+      repeating-linear-gradient(
+          to bottom,
+          var(--focus-ring-color, var(--color-brand-green-200)) 0 4px,
+          transparent 4px 8px
+        )
+        top left / 1px 100% no-repeat,
+      repeating-linear-gradient(
+          to bottom,
+          var(--focus-ring-color, var(--color-brand-green-200)) 0 4px,
+          transparent 4px 8px
+        )
+        top right / 1px 100% no-repeat;
+  }
 }
 
 @layer utilities {

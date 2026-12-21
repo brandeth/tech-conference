@@ -55,31 +55,7 @@ const nameColorClass = computed(() => `track-item__name--${props.color}`)
   inset: -1px;
   content: "";
   pointer-events: none;
-  background:
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat;
+  background: var(--focus-ring);
 }
 
 .track-item__name {

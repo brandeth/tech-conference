@@ -90,30 +90,7 @@ const openSpeaker = (speaker: Speaker) => {
 .featured-speakers__cta:focus-visible {
   border-color: transparent;
   background:
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat,
+    var(--focus-ring),
     var(--color-brand-neutral-900);
   box-shadow: 2px 2px 0 var(--color-brand-green-200);
   color: var(--color-brand-neutral-100);

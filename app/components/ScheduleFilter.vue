@@ -49,6 +49,8 @@
 </template>
 
 <script setup lang="ts">
+import { days as scheduleDays, tracks } from '~/data/schedule'
+
 type FilterOption = {
   label: string
   value: string
@@ -61,17 +63,12 @@ const props = withDefaults(
     ariaLabel?: string
   }>(),
   {
-    days: () => [
-      { label: 'Day 01', value: 'day-01' },
-      { label: 'Day 02', value: 'day-02' },
-      { label: 'Day 03', value: 'day-03' },
-    ],
-    filters: () => [
-      { label: 'Frontend', value: 'frontend' },
-      { label: 'Performance', value: 'performance' },
-      { label: 'A11y', value: 'a11y' },
-      { label: 'Tooling', value: 'tooling' },
-    ],
+    days: () =>
+      scheduleDays.map((day) => ({ label: day.shortLabel, value: day.id })),
+    filters: () =>
+      Object.entries(tracks)
+        .filter(([, track]) => track.filterable)
+        .map(([id, track]) => ({ label: track.filterLabel, value: id })),
     ariaLabel: 'Schedule filters',
   },
 )

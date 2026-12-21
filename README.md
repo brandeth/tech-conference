@@ -10,7 +10,8 @@ A multi-page website for a fictional developer conference, **DEVHORIZON 2026**, 
 ## Features
 
 - **Landing page:** hero with a keynote panel, conference tracks, featured speakers and schedule highlights.
-- **Schedule (`/schedule`):** filter sessions by day (Day 01–03) and track (Frontend, Performance, A11y, Tooling), and toggle "My schedule" to see only bookmarked sessions. Session cards expand to show details.
+- **Schedule (`/schedule`):** filter sessions by day (Day 01–03) and track (Frontend, Performance, A11y, Tooling), and toggle "My schedule" to see only the talks you've saved. Session cards expand to show details.
+- **Saved talks:** star a talk on the schedule, in the home page highlights or in a speaker's dialog, and it's saved everywhere at once. Saved talks are kept in `localStorage`, so they survive a reload and stay in sync across open tabs.
 - **Deep-linkable filters:** the day and track filters read from the URL, so `/schedule?day=day-02&track=a11y` opens already filtered. The track cards on the landing page link this way.
 - **Speakers (`/speakers`):** a grid of speaker cards. Selecting one opens a dialog with the speaker's bio and talk.
 - **Design system (`/design-system`):** the buttons, cards, hero layouts and controls, shown with their variants and states.
@@ -54,7 +55,15 @@ app/
 │   ├── css/main.css     # Design tokens (@theme) and text-preset utilities
 │   └── images/          # Logo, icons and speaker avatars (.webp)
 ├── components/          # Auto-imported Vue components
-├── data/speakers.ts     # Speaker data and the Speaker type
+├── composables/
+│   └── useSavedTalks.ts # Shared saved-talks state
+├── data/
+│   ├── schedule.ts      # Days, tracks and sessions: the one schedule dataset
+│   └── speakers.ts      # Speakers, linked to their sessions
+├── plugins/
+│   └── saved-talks.client.ts  # Loads and saves saved talks in localStorage
+├── utils/
+│   └── sessionCard.ts   # Turns a session into HighlightCard props
 └── pages/               # File-based routes
     ├── index.vue          # /
     ├── schedule.vue       # /schedule
@@ -76,10 +85,18 @@ The colors and fonts are defined as Tailwind v4 theme variables in [`app/assets/
 
 Typography uses named presets (`text-preset-1` to `text-preset-7`, with `-mobile` and weight variants) instead of one-off font sizes. Use the existing tokens and presets when adding UI, and check the result on `/design-system`.
 
+The dashed focus ring is defined once, as `--focus-ring` in `main.css`. Use it as a background, usually on `::after`, and set `--focus-ring-color` to change its color:
+
+```css
+.thing:focus-visible::after {
+  background: var(--focus-ring);
+}
+```
+
 ## Content
 
-- **Speakers** live in [`app/data/speakers.ts`](app/data/speakers.ts). To add one, put an avatar in `app/assets/images/`, import it at the top of the file, and add an entry that matches the `Speaker` type.
-- **Schedule sessions** are defined in [`app/pages/schedule.vue`](app/pages/schedule.vue). Bookmarks ("My schedule") are part of this sample data and are not saved between visits.
+- **Sessions** live in [`app/data/schedule.ts`](app/data/schedule.ts), along with the days and tracks. The schedule page, the home page highlights (`highlight: true`), the speaker dialog and `/design-system` all read from it. Each session names its speaker by the speaker's `name`.
+- **Speakers** live in [`app/data/speakers.ts`](app/data/speakers.ts). To add one, put an avatar in `app/assets/images/`, import it at the top of the file, and add an entry. A speaker with a session gets their talk title from the schedule; give `talkTitle` only to speakers who aren't on the schedule. If a session names a speaker who doesn't exist, the app throws an error at startup.
 
 All names, companies and talks are fictional and come from the Frontend Mentor challenge materials.
 
@@ -99,11 +116,8 @@ All names, companies and talks are fictional and come from the Frontend Mentor c
 watch(
   () => route.query,
   (query) => {
-    const day = typeof query.day === 'string' ? query.day : ''
-    const track = typeof query.track === 'string' ? query.track : ''
-
-    selectedDay.value = validDays.has(day) ? day : 'day-01'
-    selectedFilters.value = validFilters.has(track) ? [track] : []
+    selectedDay.value = isDayId(query.day) ? query.day : 'day-01'
+    selectedFilters.value = isFilterableTrackId(query.track) ? [query.track] : []
   },
   { immediate: true },
 )
@@ -115,6 +129,10 @@ watch(
 
 **Accessible filter controls.** The day switcher is a `tablist` whose tabs set `aria-selected`. The track and "My schedule" filters are toggle buttons that set `aria-pressed`. The session list is an `aria-live="polite"` region, so screen readers announce when the results change.
 
+**Sharing state between pages and components.** At first each session card kept its bookmark in its own `ref`, so starring a talk on the home page didn't change "My schedule" or the speaker dialog. Now one `useSavedTalks()` composable, built on `useState`, holds the saved talk IDs. Each card gets its saved state through `v-model:saved`. A client-only plugin loads the IDs from `localStorage` after the app mounts, so the server-rendered HTML and the first client render still match.
+
+**One source of data.** Session titles, tracks and times used to be copied in the schedule page, the home page highlights and the speaker data, and the copies had started to drift apart (one track was called `a11y` in one place and `accessibility` in another). Now `data/schedule.ts` is the only place they're defined, and everything else is derived from it.
+
 **Animating to an unknown height.** The expanding session cards animate `grid-template-rows` between `0fr` and `1fr` instead of guessing a `max-height`. The details open smoothly whatever their length.
 
 **Design tokens in Tailwind v4.** I defined the colors and fonts in an `@theme` block, so each token is both a utility class and a CSS variable. The repeated text styles became `text-preset-*` utilities, and the `/design-system` page let me check components on their own before using them in a page.
@@ -123,8 +141,7 @@ watch(
 
 ## Continued development
 
-- **Save bookmarked talks.** The challenge asks for saved talks to persist in `localStorage`. Right now the `saved` flags are hardcoded, so this is the next feature to build.
-- **Move schedule data out of the page.** The sessions are defined inside `schedule.vue`. Moving them next to `speakers.ts`, or loading the challenge's `data.json`, would give speakers and sessions one source of data.
+- **Bookmarking on desktop.** On screens wider than 1024px the session cards show the day where the star would be, so on desktop a talk can only be saved from the speaker dialog. Showing the star there too would make "My schedule" easier to use.
 - **Filter state in the URL both ways.** Changing a filter on the page doesn't update the URL yet. Writing the filters back to the query string would make every filtered view shareable, not only the ones linked from the home page.
 - **Testing.** Add component tests for the filter logic, and automated accessibility checks such as axe for the dialog and the filter controls.
 - **CMS content.** The challenge's optional bonus is pulling speakers and sessions from a headless CMS.

@@ -240,85 +240,27 @@
 </template>
 
 <script setup lang="ts">
-import lucasAvatar from '~/assets/images/avatar-lucas-moreau.webp'
-import priyaAvatar from '~/assets/images/avatar-priya-sharma.webp'
-import ryanAvatar from '~/assets/images/avatar-ryan-o-sullivan.webp'
-import tomAvatar from '~/assets/images/avatar-tom-kowalski.webp'
+import { sessions } from '~/data/schedule'
+import { speakers } from '~/data/speakers'
 
 useSeoMeta({
   title: 'Design System | DEVHORIZON',
 })
 
-const speakerCardExamples = [
-  {
-    imageSrc: priyaAvatar,
-    imageAlt: 'Priya Sharma',
-    imageBackgroundColor: 'var(--color-brand-cyan-100)',
-    name: 'priya sharma',
-    titleAndCompany: 'Senior Developer Advocate @Cobalt',
-    talkTitle: "ARIA patterns you're probably using wrong",
-  },
-  {
-    imageSrc: lucasAvatar,
-    imageAlt: 'Lucas Moreau',
-    imageBackgroundColor: 'var(--color-brand-purple-100)',
-    name: 'lucas moreau',
-    titleAndCompany: 'Senior Frontend Engineer @Websmith',
-    talkTitle: 'Browser DevTools: hidden gems for CSS debugging',
-  },
-  {
-    imageSrc: ryanAvatar,
-    imageAlt: "Ryan O'Sullivan",
-    imageBackgroundColor: 'var(--color-brand-red-100)',
-    name: "ryan o'sullivan",
-    titleAndCompany: 'DevTools Engineer @Cobalt',
-    talkTitle: 'Profiling React renders at 120fps',
-  },
-  {
-    imageSrc: tomAvatar,
-    imageAlt: 'Tom Kowalski',
-    imageBackgroundColor: 'var(--color-brand-purple-100)',
-    name: 'tom kowalski',
-    titleAndCompany: 'Platform Engineer @Nimbus',
-    talkTitle: 'Deploy preview environments that scale',
-  },
-] as const
+// Examples come from the real conference data, so they can't drift from it.
+const speakerCardExampleNames = ['priya sharma', 'lucas moreau', "ryan o'sullivan", 'tom kowalski']
+const speakerCardExamples = speakers.filter((speaker) =>
+  speakerCardExampleNames.includes(speaker.name),
+)
 
-const highlightCardExamples = [
-  {
-    trackName: 'frontend',
-    title: 'CSS container queries in production',
-    speakerName: 'Mei-Lin Zhang',
-    speakerCompany: 'Roamly',
-    startTime: '13:00',
-    endTime: '14:00',
-    day: 'Day 1',
-    bgColor: 'var(--color-brand-yellow-100)',
-    details: 'A practical walkthrough of shipping container-query based layouts in a large product without breaking older responsive patterns.',
-  },
-  {
-    trackName: 'accessibility',
-    title: 'Designing accessible audio experiences',
-    speakerName: 'Fatima Al-Rashid',
-    speakerCompany: 'Spectra',
-    startTime: '11:00',
-    endTime: '12:00',
-    day: 'Day 2',
-    bgColor: 'var(--color-brand-blue-100)',
-    details: 'Patterns for captions, transcripts, keyboard controls, and progressive enhancement in media-heavy interfaces.',
-  },
-  {
-    trackName: 'tooling',
-    title: 'Deploy preview environments that scale',
-    speakerName: 'Tom Kowalski',
-    speakerCompany: 'Nimbus',
-    startTime: '12:00',
-    endTime: '13:00',
-    day: 'Day 3',
-    bgColor: 'var(--color-brand-purple-100)',
-    details: 'How to keep preview environments fast, cheap, and trustworthy as teams and repository counts grow.',
-  },
-] as const
+const highlightCardExampleIds = [
+  'container-queries-production',
+  'accessible-audio-experiences',
+  'deploy-preview-environments',
+]
+const highlightCardExamples = sessions
+  .filter((session) => highlightCardExampleIds.includes(session.id))
+  .map(toSessionCard)
 
 const buttonExamples = [
   {
@@ -417,30 +359,7 @@ const usageExample = `<Button>Get tickets</Button>
 .menu-focus-demo {
   border-color: transparent !important;
   background:
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat,
+    var(--focus-ring),
     var(--color-brand-neutral-900) !important;
   color: var(--color-brand-neutral-100) !important;
   box-shadow: 2px 2px 0 var(--color-brand-green-200) !important;
@@ -455,60 +374,13 @@ const usageExample = `<Button>Get tickets</Button>
 }
 
 .primary-focus-demo::after {
-  background:
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat !important;
+  background: var(--focus-ring) !important;
 }
 
 .control-tab-focus-demo {
   border-color: transparent;
   background:
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to right,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      bottom left / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top left / 1px 100% no-repeat,
-    repeating-linear-gradient(
-        to bottom,
-        var(--color-brand-green-200) 0 4px,
-        transparent 4px 8px
-      )
-      top right / 1px 100% no-repeat,
+    var(--focus-ring),
     var(--color-brand-neutral-900);
   color: var(--color-brand-green-200);
   box-shadow: 2px 2px 0 var(--color-brand-green-200);
