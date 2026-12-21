@@ -5,6 +5,7 @@
   --font-sans: "Chakra Petch", sans-serif;
   --font-chakra-petch: "Chakra Petch", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", monospace;
+  --color-brand-neutral-950: #000D12;
   --color-brand-neutral-900: #00151D;
   --color-brand-neutral-800: #001A24;
   --color-brand-neutral-600: #33444A;
@@ -68,26 +69,31 @@
   }
 }
 
+/*
+ * Font sizes use rem (1rem = 16px at the browser default), so text scales
+ * with the reader's default text size. Pixels are kept for borders, shadows,
+ * spacing and other details that should stay fixed.
+ */
 @layer utilities {
   .text-preset-1 {
     font-family: var(--font-chakra-petch);
-    font-size: 38px;
+    font-size: 2.375rem;
     font-weight: 700;
     line-height: 100%;
-    letter-spacing: -2px;
+    letter-spacing: -0.125rem;
   }
 
   .text-preset-1-mobile {
     font-family: var(--font-chakra-petch);
-    font-size: 38px;
+    font-size: 2.375rem;
     font-weight: 700;
     line-height: 100%;
-    letter-spacing: -2px;
+    letter-spacing: -0.125rem;
   }
 
   .text-preset-2 {
     font-family: var(--font-chakra-petch);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 110%;
     letter-spacing: 0;
@@ -95,7 +101,7 @@
 
   .text-preset-3 {
     font-family: var(--font-chakra-petch);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 130%;
     letter-spacing: 0;
@@ -103,7 +109,7 @@
 
   .text-preset-4 {
     font-family: var(--font-chakra-petch);
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
     line-height: 140%;
     letter-spacing: 0;
@@ -111,7 +117,7 @@
 
   .text-preset-5 {
     font-family: var(--font-jetbrains-mono);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 400;
     line-height: 140%;
     letter-spacing: 0;
@@ -120,7 +126,7 @@
 
   .text-preset-5-bold {
     font-family: var(--font-jetbrains-mono);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 140%;
     letter-spacing: 0;
@@ -129,7 +135,7 @@
 
   .text-preset-6 {
     font-family: var(--font-jetbrains-mono);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 400;
     line-height: 140%;
     letter-spacing: 0;
@@ -137,7 +143,7 @@
 
   .text-preset-6-medium {
     font-family: var(--font-jetbrains-mono);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 140%;
     letter-spacing: 0;
@@ -145,7 +151,7 @@
 
   .text-preset-6-extrabold {
     font-family: var(--font-jetbrains-mono);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 800;
     line-height: 140%;
     letter-spacing: 0;
@@ -153,21 +159,21 @@
 
   .text-preset-7 {
     font-family: var(--font-jetbrains-mono);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 400;
     line-height: 140%;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.03125rem;
   }
 }
 
 @media (min-width: 768px) {
   @layer utilities {
     .text-preset-1 {
-      font-size: 80px;
+      font-size: 5rem;
     }
 
     .text-preset-2 {
-      font-size: 28px;
+      font-size: 1.75rem;
       line-height: 110%;
     }
   }
@@ -176,7 +182,7 @@
 @media (min-width: 1024px) {
   @layer utilities {
     .text-preset-2 {
-      font-size: 32px;
+      font-size: 2rem;
       line-height: 120%;
     }
   }

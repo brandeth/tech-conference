@@ -70,7 +70,7 @@ const scheduleHighlights = sessions
   box-shadow: 2px 2px 0 var(--color-brand-neutral-100);
   color: var(--color-brand-neutral-100);
   font-family: var(--font-jetbrains-mono);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 140%;
   text-decoration: none;

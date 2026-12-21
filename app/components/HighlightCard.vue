@@ -170,6 +170,9 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
 .highlight-card__title {
   max-width: 840px;
   color: var(--color-brand-neutral-900);
+  /* Break a long word rather than overflow the card at large text sizes. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .highlight-card__speaker {
@@ -357,7 +360,7 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
   }
 
   .highlight-card__title {
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 110%;
   }
 
@@ -403,7 +406,7 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
   }
 
   .highlight-card__title {
-    font-size: 32px;
+    font-size: 2rem;
     line-height: 110%;
   }
 
@@ -418,7 +421,8 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
   .highlight-card__details {
     order: 2;
     max-width: none;
-    border-top: 1px solid rgb(0 21 29 / 12%);
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-brand-neutral-900) 12%, transparent);
     padding-top: 24px;
   }
 

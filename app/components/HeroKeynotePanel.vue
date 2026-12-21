@@ -50,6 +50,9 @@ import elenaAvatar from '~/assets/images/avatar-elena-vasquez.webp'
   aspect-ratio: 1.45 / 1;
   width: 100%;
   overflow: hidden;
+  /* clip (not hidden) still clips, but lets the box grow taller than its
+     aspect ratio when larger text needs the room. */
+  overflow: clip;
   background: var(--color-brand-cyan-100);
   color: var(--color-brand-neutral-900);
 }
@@ -137,13 +140,13 @@ import elenaAvatar from '~/assets/images/avatar-elena-vasquez.webp'
 
 @media (max-width: 1180px) and (min-width: 768px) {
   .hero-keynote-panel {
-    height: 400px;
+    min-height: 400px;
   }
 }
 
 @media (max-width: 760px) {
   .hero-keynote-panel {
-    height: 340px;
+    min-height: 340px;
   }
 
   .hero-keynote-panel__content {
@@ -152,7 +155,7 @@ import elenaAvatar from '~/assets/images/avatar-elena-vasquez.webp'
   }
 
   .hero-keynote-panel__name {
-    font-size: 32px;
+    font-size: 2rem;
     line-height: 120%;
   }
 
@@ -172,7 +175,7 @@ import elenaAvatar from '~/assets/images/avatar-elena-vasquez.webp'
 
 @media (max-width: 520px) {
   .hero-keynote-panel {
-    height: 340px;
+    min-height: 340px;
   }
 
   .hero-keynote-panel__content {

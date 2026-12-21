@@ -146,7 +146,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
 .hero-title {
   max-width: 760px;
   font-family: var(--font-chakra-petch);
-  font-size: clamp(54px, 8vw, 116px);
+  font-size: clamp(3.375rem, 8vw, 7.25rem);
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: 0;
@@ -172,7 +172,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
   justify-content: center;
   padding: 15px 22px;
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 140%;
   text-decoration: none;
@@ -219,7 +219,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
   border-bottom: 1px solid var(--color-brand-neutral-600);
   padding-bottom: 18px;
   font-family: var(--font-jetbrains-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 140%;
   text-transform: uppercase;
 }
@@ -247,7 +247,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
 
 .stat-item dt {
   font-family: var(--font-jetbrains-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 140%;
   color: var(--color-brand-neutral-200);
   text-transform: uppercase;
@@ -255,7 +255,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
 
 .stat-item dd {
   font-family: var(--font-chakra-petch);
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 700;
   line-height: 100%;
   color: var(--color-brand-cyan-100);
@@ -264,7 +264,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
 .terminal-window {
   overflow: hidden;
   border: 1px solid var(--color-brand-neutral-600);
-  background: #000d12;
+  background: var(--color-brand-neutral-950);
 }
 
 .terminal-top {
@@ -296,7 +296,7 @@ function replaceSamePageHashNavigation(event: MouseEvent, href: string) {
 
 .terminal-window code {
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 170%;
 }
 

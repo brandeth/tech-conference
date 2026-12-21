@@ -149,7 +149,7 @@ function getAriaCurrent(item: (typeof navItems)[number]) {
   background: var(--color-brand-neutral-900);
   color: var(--color-brand-neutral-100);
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 140%;
   letter-spacing: 0;
@@ -257,7 +257,7 @@ function getAriaCurrent(item: (typeof navItems)[number]) {
   .site-nav__button {
     min-width: 84px;
     min-height: 40px;
-    font-size: 14px;
+    font-size: 0.875rem;
     padding: 10px 24px;
   }
 }
@@ -306,7 +306,7 @@ function getAriaCurrent(item: (typeof navItems)[number]) {
     width: 100%;
     min-width: 0;
     min-height: 54px;
-    font-size: 18px;
+    font-size: 1.125rem;
     padding: 14px 18px;
   }
 }

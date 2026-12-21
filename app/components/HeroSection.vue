@@ -54,6 +54,9 @@ withDefaults(
   aspect-ratio: 2.05 / 1;
   align-content: space-between;
   overflow: hidden;
+  /* clip (not hidden) still clips, but lets the box grow taller than its
+     aspect ratio when larger text needs the room. */
+  overflow: clip;
   background: var(--color-brand-neutral-100);
   color: var(--color-brand-neutral-900);
   padding: 20px 32px;
@@ -100,7 +103,7 @@ withDefaults(
 
 @media (min-width: 1181px) {
   .hero-title {
-    font-size: clamp(66px, 5.6vw, 80px);
+    font-size: clamp(4.125rem, 5.6vw, 5rem);
   }
 }
 
@@ -112,7 +115,7 @@ withDefaults(
 
   .hero-intro-panel {
     aspect-ratio: auto;
-    height: 480px;
+    min-height: 480px;
   }
 }
 
@@ -122,13 +125,13 @@ withDefaults(
   }
 
   .hero-intro-panel {
-    height: 360px;
+    min-height: 360px;
     padding: 28px 24px 24px;
   }
 
   .hero-title {
     max-width: 650px;
-    font-size: 76px;
+    font-size: 4.75rem;
     line-height: 100%;
   }
 
@@ -149,7 +152,7 @@ withDefaults(
   }
 
   .hero-intro-panel {
-    height: 220px;
+    min-height: 220px;
     padding: 1rem;
   }
 

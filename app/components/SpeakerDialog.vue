@@ -5,7 +5,7 @@
       class="speaker-dialog"
       :aria-labelledby="titleId"
       @cancel="close"
-      @close="emitOpen(false)"
+      @close="open = false"
       @click="handleBackdropClick"
     >
       <div v-if="speaker" class="speaker-dialog__content">
@@ -87,13 +87,12 @@ import closeIcon from '~/assets/images/close.svg'
 import type { Speaker } from '~/data/speakers'
 
 const props = defineProps<{
-  open: boolean
   speaker: Speaker | null
 }>()
 
-const emit = defineEmits<{
-  'update:open': [value: boolean]
-}>()
+// The parent owns whether the dialog is open (v-model:open); the native
+// <dialog> is kept in step with it below.
+const open = defineModel<boolean>('open', { required: true })
 
 const dialogElement = ref<HTMLDialogElement | null>(null)
 const titleId = useId()
@@ -120,8 +119,6 @@ const avatarStyle = computed(() => ({
   background: props.speaker?.imageBackgroundColor,
 }))
 
-const emitOpen = (value: boolean) => emit('update:open', value)
-
 const close = () => {
   dialogElement.value?.close()
 }
@@ -131,14 +128,14 @@ const handleBackdropClick = (event: MouseEvent) => {
 }
 
 watch(
-  () => props.open,
-  async (open) => {
+  open,
+  async (isOpen) => {
     await nextTick()
     const dialog = dialogElement.value
     if (!dialog) return
 
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
+    if (isOpen && !dialog.open) dialog.showModal()
+    if (!isOpen && dialog.open) dialog.close()
   },
   { flush: 'post', immediate: true },
 )
@@ -158,7 +155,7 @@ watch(
 }
 
 .speaker-dialog::backdrop {
-  background: rgb(0 21 29 / 82%);
+  background: color-mix(in srgb, var(--color-brand-neutral-900) 82%, transparent);
 }
 
 .speaker-dialog__content,

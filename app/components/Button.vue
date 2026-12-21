@@ -139,7 +139,7 @@ withDefaults(
   --button-active-shadow-color: transparent;
   min-width: 122px;
   font-family: var(--font-jetbrains-mono);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 140%;
   letter-spacing: 0;
@@ -159,7 +159,7 @@ withDefaults(
 .button--primary,
 .button--primary-light {
   font-family: var(--font-jetbrains-mono);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 140%;
   letter-spacing: 0;
@@ -184,7 +184,7 @@ withDefaults(
   --button-active-shadow-color: var(--color-brand-green-200);
   --button-selected-border-color: var(--color-brand-green-200);
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 140%;
   letter-spacing: 0;
@@ -215,7 +215,7 @@ withDefaults(
   --button-selected-border-color: var(--color-brand-green-200);
   --button-selected-color: var(--color-brand-neutral-900);
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 140%;
   letter-spacing: 0;
@@ -242,7 +242,7 @@ withDefaults(
   --button-focus-ring-color: var(--color-brand-red-300);
   --button-active-shadow-color: var(--color-brand-red-300);
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 140%;
   letter-spacing: 0;
@@ -273,7 +273,7 @@ withDefaults(
   --button-selected-border-color: var(--color-brand-green-200);
   --button-selected-color: var(--color-brand-neutral-900);
   font-family: var(--font-jetbrains-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 140%;
   letter-spacing: 0;

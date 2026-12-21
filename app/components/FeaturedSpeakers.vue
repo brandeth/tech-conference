@@ -67,7 +67,7 @@ const openSpeaker = (speaker: Speaker) => {
   box-shadow: 4px 4px 0 var(--color-brand-neutral-600);
   color: var(--color-brand-neutral-900);
   font-family: var(--font-jetbrains-mono);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 140%;
   text-decoration: none;

@@ -90,7 +90,7 @@ const tracks = [
   margin: 0;
   color: var(--color-brand-green-200);
   font-family: var(--font-chakra-petch);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 120%;
   letter-spacing: 0;

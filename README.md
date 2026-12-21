@@ -83,7 +83,7 @@ The colors and fonts are defined as Tailwind v4 theme variables in [`app/assets/
 --color-brand-green-200:   #D1FF66;  /* accent */
 ```
 
-Typography uses named presets (`text-preset-1` to `text-preset-7`, with `-mobile` and weight variants) instead of one-off font sizes. Use the existing tokens and presets when adding UI, and check the result on `/design-system`.
+Typography uses named presets (`text-preset-1` to `text-preset-7`, with `-mobile` and weight variants) instead of one-off font sizes. Font sizes are in `rem`, so text follows the reader's browser text size; pixels are kept for borders, shadows and spacing. Use the existing tokens and presets when adding UI, and check the result on `/design-system`.
 
 The dashed focus ring is defined once, as `--focus-ring` in `main.css`. Use it as a background, usually on `::after`, and set `--focus-ring-color` to change its color:
 
@@ -123,7 +123,7 @@ watch(
 )
 ```
 
-**Several `v-model`s on one component.** `ScheduleFilter` uses `defineModel` three times (`selectedDay`, `selectedFilters`, `myScheduleOnly`). The page owns the state and the filter component only renders the controls, so the component needs no props-and-emit boilerplate.
+**Two-way binding with `defineModel`.** `ScheduleFilter` uses `defineModel` three times (`selectedDay`, `selectedFilters`, `myScheduleOnly`), and toggles filters immutably with `filter` and spread syntax. The page owns the state and the filter component only renders the controls, so the component stays reusable and needs no props-and-emit boilerplate. I then used the same pattern for the speaker dialog's `v-model:open` and the session cards' `v-model:saved`.
 
 **Using the native `<dialog>` for the speaker modal.** Calling `showModal()` gives focus trapping, closing with Escape and a `::backdrop` without extra JavaScript. On top of that I added closing on a backdrop click and kept the dialog's `open` state in sync with a Vue `v-model:open`.
 
@@ -133,9 +133,11 @@ watch(
 
 **One source of data.** Session titles, tracks and times used to be copied in the schedule page, the home page highlights and the speaker data, and the copies had started to drift apart (one track was called `a11y` in one place and `accessibility` in another). Now `data/schedule.ts` is the only place they're defined, and everything else is derived from it.
 
+**Text that scales with the reader's settings.** The font sizes were in pixels, so text ignored the browser's default text size. Switching them to `rem` fixed that, but at 200% text the hero panels clipped their content, because they had fixed heights and `overflow: hidden`. Changing `height` to `min-height` and using `overflow: clip` (which, unlike `hidden`, lets an `aspect-ratio` box grow to fit its content) fixed the panels. `overflow-wrap: anywhere` with `hyphens: auto` stops long words from overflowing cards on small screens. Hyphenation only works because the page now declares `lang="en"`.
+
 **Animating to an unknown height.** The expanding session cards animate `grid-template-rows` between `0fr` and `1fr` instead of guessing a `max-height`. The details open smoothly whatever their length.
 
-**Design tokens in Tailwind v4.** I defined the colors and fonts in an `@theme` block, so each token is both a utility class and a CSS variable. The repeated text styles became `text-preset-*` utilities, and the `/design-system` page let me check components on their own before using them in a page.
+**Design tokens in Tailwind v4.** I defined the colors and fonts in an `@theme` block, so each token is both a utility class and a CSS variable. Components use scoped styles with BEM-style class names and refer to the shared tokens instead of raw color values; `Button.vue` exposes its colors as `--button-*` variables, so one component covers every button and control variant. The repeated text styles became `text-preset-*` utilities, and the `/design-system` page let me check components on their own before using them in a page.
 
 **Debugging stale styles in development.** During hot reload the browser sometimes showed old component styles. The cause was cached responses for Vue `<style>` blocks. A small dev-only Vite plugin that sends `Cache-Control: no-store` and `Vary: Accept` on those requests fixed it.
 
