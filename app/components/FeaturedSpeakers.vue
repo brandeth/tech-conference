@@ -56,12 +56,12 @@ const openSpeaker = (speaker: Speaker) => {
 
 .featured-speakers__cta {
   display: inline-flex;
-  height: 54px;
+  min-height: 54px;
   align-items: center;
   justify-content: center;
   justify-self: center;
   margin-top: 8px;
-  padding: 16px 24px;
+  padding: 8px 24px;
   border: 1px solid var(--color-brand-green-200);
   background: var(--color-brand-green-200);
   box-shadow: 4px 4px 0 var(--color-brand-neutral-600);

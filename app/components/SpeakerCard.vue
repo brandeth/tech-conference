@@ -52,7 +52,9 @@ const imageWrapStyle = computed(() => ({
   display: grid;
   grid-template-rows: 250px 1fr;
   width: 100%;
-  height: 450px;
+  /* min-height, not height: the card grows when larger text needs more room,
+     instead of clipping the speaker details. */
+  min-height: 450px;
   overflow: hidden;
   border: 1px solid var(--color-brand-neutral-600);
   background: var(--color-brand-neutral-800);

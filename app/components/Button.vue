@@ -40,10 +40,16 @@ withDefaults(
 .button {
   position: relative;
   display: inline-flex;
-  height: var(--button-height, 54px);
+  /*
+   * A minimum, so larger text makes the button taller instead of overflowing.
+   * align-items centers the label, so the vertical padding is only the gap kept
+   * once text outgrows the minimum height; it is smaller than the space the
+   * label leaves at the default text size, so default sizes are unchanged.
+   */
+  min-height: var(--button-height, 54px);
   align-items: center;
   justify-content: center;
-  padding: var(--button-padding, 16px 24px);
+  padding: var(--button-padding, 8px 24px);
   border: 1px var(--button-border-style, solid) var(--button-border-color);
   border-radius: var(--button-border-radius, 0);
   background: var(--button-background);
@@ -122,7 +128,7 @@ withDefaults(
 
 .button--nav {
   --button-height: 60px;
-  --button-padding: 16px 32px;
+  --button-padding: 8px 32px;
   --button-background: var(--color-brand-neutral-900);
   --button-border-color: var(--color-brand-neutral-100);
   --button-color: var(--color-brand-neutral-100);
@@ -168,7 +174,7 @@ withDefaults(
 
 .button--control-tab {
   --button-height: 36px;
-  --button-padding: 8px 16px;
+  --button-padding: 4px 16px;
   --button-background: transparent;
   --button-border-color: var(--color-brand-neutral-100);
   --button-color: var(--color-brand-neutral-100);
@@ -193,7 +199,7 @@ withDefaults(
 
 .button--control-filter {
   --button-height: 36px;
-  --button-padding: 8px 16px;
+  --button-padding: 4px 16px;
   --button-border-radius: 999px;
   --button-background: transparent;
   --button-border-color: var(--color-brand-neutral-600);
@@ -224,7 +230,7 @@ withDefaults(
 
 .button--control-clear {
   --button-height: 36px;
-  --button-padding: 8px 16px;
+  --button-padding: 4px 16px;
   --button-border-radius: 999px;
   --button-background: transparent;
   --button-border-color: var(--color-brand-red-300);
@@ -251,7 +257,7 @@ withDefaults(
 
 .button--control-toggle {
   --button-height: 36px;
-  --button-padding: 8px 16px;
+  --button-padding: 4px 16px;
   --button-border-radius: 999px;
   --button-background: transparent;
   --button-border-color: transparent;

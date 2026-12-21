@@ -50,7 +50,6 @@
       id="mobile-navigation"
       class="site-nav__mobile-panel"
       :class="{ 'site-nav__mobile-panel--open': isMenuOpen }"
-      :style="mobilePanelStyle"
       aria-label="Mobile navigation"
     >
       <NuxtLink
@@ -78,11 +77,6 @@ const navItems = [
   { label: "Schedule", to: "/schedule", path: "/schedule", hash: "" },
   { label: "Speakers", to: "/speakers", path: "/speakers", hash: "" },
 ] as const;
-
-const mobilePanelStyle = computed(() => ({
-  maxHeight: isMenuOpen.value ? "240px" : "0px",
-  paddingBottom: isMenuOpen.value ? "20px" : "0px",
-}));
 
 function closeMenu() {
   isMenuOpen.value = false;
@@ -298,7 +292,8 @@ function getAriaCurrent(item: (typeof navItems)[number]) {
   }
 
   .site-nav__mobile-panel.site-nav__mobile-panel--open {
-    max-height: 240px;
+    /* In rem so the open menu still fits its links when text is enlarged. */
+    max-height: 15rem;
     padding-bottom: 20px;
   }
 

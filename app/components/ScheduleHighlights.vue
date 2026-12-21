@@ -59,12 +59,12 @@ const scheduleHighlights = sessions
 
 .schedule-highlights__cta {
   display: inline-flex;
-  height: 54px;
+  min-height: 54px;
   align-items: center;
   justify-content: center;
   justify-self: center;
   margin-top: 24px;
-  padding: 16px 24px;
+  padding: 8px 24px;
   border: 1px solid var(--color-brand-neutral-100);
   background: var(--color-brand-neutral-900);
   box-shadow: 2px 2px 0 var(--color-brand-neutral-100);
