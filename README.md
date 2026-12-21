@@ -2,6 +2,11 @@
 
 A multi-page website for a fictional developer conference, **DEVHORIZON 2026**, built with Nuxt 4, Vue 3 and Tailwind CSS v4. It is my solution to the [Build a multi-page tech conference site](https://www.frontendmentor.io/challenges/tech-conference-site) challenge on [Frontend Mentor](https://www.frontendmentor.io). It has a landing page, a filterable three-day schedule, a speakers directory with profile dialogs, and a design-system page that shows the components in isolation.
 
+- **Live site:** _TODO: add deployed URL_
+- **Challenge:** [Frontend Mentor: Build a multi-page tech conference site](https://www.frontendmentor.io/challenges/tech-conference-site)
+
+![DEVHORIZON 2026 home page at desktop width](docs/screenshot.jpg)
+
 ## Features
 
 - **Landing page:** hero with a keynote panel, conference tracks, featured speakers and schedule highlights.
@@ -55,6 +60,7 @@ app/
     ├── schedule.vue       # /schedule
     ├── speakers.vue       # /speakers
     └── design-system.vue  # /design-system
+docs/                    # README screenshot
 public/                  # Favicon, robots.txt
 nuxt.config.ts
 ```
@@ -84,6 +90,44 @@ All names, companies and talks are fictional and come from the Frontend Mentor c
 ## Deployment
 
 `npm run generate` produces a static site in `.output/public` that any static host can serve (Netlify, Vercel, GitHub Pages, Cloudflare Pages). For server rendering, deploy the output of `npm run build`. See the [Nuxt deployment docs](https://nuxt.com/docs/getting-started/deployment).
+
+## What I learned
+
+**Keeping filter state in the URL.** The schedule page watches `route.query` and turns `?day=` and `?track=` into its filter state, ignoring values that aren't valid days or tracks. This is what lets the track cards on the home page link straight to a filtered schedule. Any link to the schedule can say which day and track it opens on.
+
+```ts
+watch(
+  () => route.query,
+  (query) => {
+    const day = typeof query.day === 'string' ? query.day : ''
+    const track = typeof query.track === 'string' ? query.track : ''
+
+    selectedDay.value = validDays.has(day) ? day : 'day-01'
+    selectedFilters.value = validFilters.has(track) ? [track] : []
+  },
+  { immediate: true },
+)
+```
+
+**Several `v-model`s on one component.** `ScheduleFilter` uses `defineModel` three times (`selectedDay`, `selectedFilters`, `myScheduleOnly`). The page owns the state and the filter component only renders the controls, so the component needs no props-and-emit boilerplate.
+
+**Using the native `<dialog>` for the speaker modal.** Calling `showModal()` gives focus trapping, closing with Escape and a `::backdrop` without extra JavaScript. On top of that I added closing on a backdrop click and kept the dialog's `open` state in sync with a Vue `v-model:open`.
+
+**Accessible filter controls.** The day switcher is a `tablist` whose tabs set `aria-selected`. The track and "My schedule" filters are toggle buttons that set `aria-pressed`. The session list is an `aria-live="polite"` region, so screen readers announce when the results change.
+
+**Animating to an unknown height.** The expanding session cards animate `grid-template-rows` between `0fr` and `1fr` instead of guessing a `max-height`. The details open smoothly whatever their length.
+
+**Design tokens in Tailwind v4.** I defined the colors and fonts in an `@theme` block, so each token is both a utility class and a CSS variable. The repeated text styles became `text-preset-*` utilities, and the `/design-system` page let me check components on their own before using them in a page.
+
+**Debugging stale styles in development.** During hot reload the browser sometimes showed old component styles. The cause was cached responses for Vue `<style>` blocks. A small dev-only Vite plugin that sends `Cache-Control: no-store` and `Vary: Accept` on those requests fixed it.
+
+## Continued development
+
+- **Save bookmarked talks.** The challenge asks for saved talks to persist in `localStorage`. Right now the `saved` flags are hardcoded, so this is the next feature to build.
+- **Move schedule data out of the page.** The sessions are defined inside `schedule.vue`. Moving them next to `speakers.ts`, or loading the challenge's `data.json`, would give speakers and sessions one source of data.
+- **Filter state in the URL both ways.** Changing a filter on the page doesn't update the URL yet. Writing the filters back to the query string would make every filtered view shareable, not only the ones linked from the home page.
+- **Testing.** Add component tests for the filter logic, and automated accessibility checks such as axe for the dialog and the filter controls.
+- **CMS content.** The challenge's optional bonus is pulling speakers and sessions from a headless CMS.
 
 ## Acknowledgments
 
