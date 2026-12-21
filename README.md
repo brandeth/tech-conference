@@ -96,7 +96,7 @@ The dashed focus ring is defined once, as `--focus-ring` in `main.css`. Use it a
 ## Content
 
 - **Sessions** live in [`app/data/schedule.ts`](app/data/schedule.ts), along with the days and tracks. The schedule page, the home page highlights (`highlight: true`), the speaker dialog and `/design-system` all read from it. Each session names its speaker by the speaker's `name`.
-- **Speakers** live in [`app/data/speakers.ts`](app/data/speakers.ts). To add one, put an avatar in `app/assets/images/`, import it at the top of the file, and add an entry. A speaker with a session gets their talk title from the schedule; give `talkTitle` only to speakers who aren't on the schedule. If a session names a speaker who doesn't exist, the app throws an error at startup.
+- **Speakers** live in [`app/data/speakers.ts`](app/data/speakers.ts). To add one, put an avatar in `app/assets/images/`, import it at the top of the file, and add an entry. A speaker with a session gets their talk title from the schedule; give `talkTitle` only to speakers who aren't on the schedule. Their dialog shows the talk as not yet scheduled, with no save button, because only scheduled talks can be saved. If a session names a speaker who doesn't exist, the app throws an error at startup.
 
 All names, companies and talks are fictional and come from the Frontend Mentor challenge materials.
 
@@ -143,7 +143,7 @@ watch(
 
 ## Continued development
 
-- **Bookmarking on desktop.** On screens wider than 1024px the session cards show the day where the star would be, so on desktop a talk can only be saved from the speaker dialog. Showing the star there too would make "My schedule" easier to use.
+- **Schedule every speaker.** 12 of the 20 speakers don't have a session yet, so their talks can't be saved. Loading the full schedule from the challenge's `data.json` would give every talk a time, a room and a save button.
 - **Filter state in the URL both ways.** Changing a filter on the page doesn't update the URL yet. Writing the filters back to the query string would make every filtered view shareable, not only the ones linked from the home page.
 - **Testing.** Add component tests for the filter logic, and automated accessibility checks such as axe for the dialog and the filter controls.
 - **CMS content.** The challenge's optional bonus is pulling speakers and sessions from a headless CMS.

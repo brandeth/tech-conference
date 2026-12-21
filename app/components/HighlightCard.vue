@@ -62,26 +62,27 @@
 
       <span class="highlight-card__meta-spacer" aria-hidden="true" />
 
-      <p class="highlight-card__day text-preset-7">{{ day }}</p>
+      <div class="highlight-card__footer">
+        <p class="highlight-card__day text-preset-7">{{ day }}</p>
 
-      <button
-        v-if="bookmarkable"
-        class="highlight-card__bookmark"
-        type="button"
-        :aria-label="bookmarkLabel"
-        :aria-pressed="isBookmarked"
-        @click="isBookmarked = !isBookmarked"
-      >
-        <svg
-          class="highlight-card__bookmark-icon"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
+        <button
+          class="highlight-card__bookmark"
+          type="button"
+          :aria-label="bookmarkLabel"
+          :aria-pressed="isBookmarked"
+          @click="isBookmarked = !isBookmarked"
         >
-          <path
-            d="m12 3.5 2.58 5.24 5.78.84-4.18 4.08.99 5.76L12 16.7l-5.17 2.72.99-5.76-4.18-4.08 5.78-.84L12 3.5Z"
-          />
-        </svg>
-      </button>
+          <svg
+            class="highlight-card__bookmark-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="m12 3.5 2.58 5.24 5.78.84-4.18 4.08.99 5.76L12 16.7l-5.17 2.72.99-5.76-4.18-4.08 5.78-.84L12 3.5Z"
+            />
+          </svg>
+        </button>
+      </div>
     </aside>
   </article>
 </template>
@@ -102,14 +103,12 @@ const props = withDefaults(
     details?: string;
     initiallyOpen?: boolean;
     compact?: boolean;
-    bookmarkable?: boolean;
   }>(),
   {
     bgColor: "var(--color-brand-yellow-100)",
     details: "",
     initiallyOpen: false,
     compact: false,
-    bookmarkable: true,
   },
 );
 
@@ -269,15 +268,25 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
   object-fit: contain;
 }
 
-.highlight-card__day {
+/* Day label and bookmark share the last row: side by side on desktop, and
+   wrapping onto two lines if larger text needs the room. */
+.highlight-card__footer {
+  display: flex;
   grid-row: 6;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+}
+
+.highlight-card__day {
   color: var(--color-brand-neutral-900);
   text-transform: uppercase;
 }
 
 .highlight-card__bookmark {
-  display: none;
-  grid-row: 6;
+  display: inline-grid;
+  flex: none;
   width: 38px;
   height: 38px;
   place-items: center;
@@ -326,7 +335,7 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
 
 .highlight-card--compact .highlight-card__time,
 .highlight-card--compact .highlight-card__barcode,
-.highlight-card--compact .highlight-card__bookmark {
+.highlight-card--compact .highlight-card__footer {
   grid-row: auto;
 }
 
@@ -344,7 +353,6 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
 }
 
 .highlight-card--compact .highlight-card__bookmark {
-  display: inline-grid;
   width: 32px;
   height: 32px;
 }
@@ -372,10 +380,6 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
 
   .highlight-card__day {
     display: none;
-  }
-
-  .highlight-card__bookmark {
-    display: inline-grid;
   }
 }
 
@@ -459,15 +463,16 @@ const bookmarkLabel = computed(() => `Bookmark ${props.title} (${props.day})`);
     margin-block: 0;
   }
 
-  .highlight-card__day {
+  .highlight-card__footer {
     grid-row: auto;
+    justify-self: end;
+  }
+
+  .highlight-card__day {
     display: none;
   }
 
   .highlight-card__bookmark {
-    display: inline-grid;
-    grid-row: auto;
-    justify-self: end;
     width: 52px;
     height: 52px;
   }

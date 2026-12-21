@@ -63,19 +63,19 @@
             :saved="isSaved(talkCard.id)"
             @update:saved="setSaved(talkCard.id, $event)"
           />
-          <HighlightCard
-            v-else
-            compact
-            :bookmarkable="false"
-            track-name="talk"
-            :title="speaker.talkTitle"
-            :speaker-name="speaker.name"
-            :speaker-company="speakerCompany"
-            start-time="TBA"
-            end-time=""
-            day="TBA"
-            :bg-color="speaker.imageBackgroundColor"
-          />
+          <!--
+            Only scheduled talks can be saved, so a talk that isn't on the
+            schedule gets no session card or bookmark, and says why.
+          -->
+          <div v-else class="speaker-dialog__unscheduled">
+            <p class="speaker-dialog__unscheduled-title text-preset-5-bold">
+              {{ speaker.talkTitle }}
+            </p>
+            <p class="speaker-dialog__unscheduled-note text-preset-6">
+              Not on the schedule yet. Once this talk has a time and room, you
+              can save it to My schedule.
+            </p>
+          </div>
         </section>
       </div>
     </dialog>
@@ -102,8 +102,6 @@ const normalizedRole = computed(() =>
 )
 
 const { isSaved, setSaved } = useSavedTalks()
-
-const speakerCompany = computed(() => props.speaker?.company || 'DEVHORIZON_26')
 
 // A scheduled talk shares its card data and saved state with the schedule.
 const talkCard = computed(() =>
@@ -226,6 +224,21 @@ watch(
 
 .speaker-dialog__talk-label {
   color: var(--color-brand-green-200);
+}
+
+.speaker-dialog__unscheduled {
+  display: grid;
+  gap: 8px;
+  border: 1px dashed var(--color-brand-neutral-500);
+  padding: 20px;
+}
+
+.speaker-dialog__unscheduled-title {
+  color: var(--color-brand-neutral-100);
+}
+
+.speaker-dialog__unscheduled-note {
+  color: var(--color-brand-neutral-200);
 }
 
 @media (max-width: 760px) {
